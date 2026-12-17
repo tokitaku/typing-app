@@ -1,7 +1,7 @@
 # Type & Learn
 
 英語を入力しながら、英単語と英文章を反復練習するタイピング学習アプリです。
-フロントエンドは `Next.js 14`、バックエンドは `FastAPI` で構成され、学習結果は `PostgreSQL` に保存されます。
+フロントエンドは `Next.js 16`、バックエンドは `FastAPI` で構成され、学習結果は `PostgreSQL` に保存されます。
 
 ## できること
 
@@ -24,7 +24,7 @@
 
 ## 技術スタック
 
-- フロントエンド: `Next.js 14` / `React 18` / `TypeScript`
+- フロントエンド: `Next.js 16` / `React 19` / `TypeScript`
 - バックエンド: `FastAPI` / `SQLModel` / `Alembic`
 - データベース: `PostgreSQL 16`
 - 開発環境: `docker compose`

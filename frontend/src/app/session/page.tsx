@@ -1,12 +1,14 @@
 import { StudySession } from "@/features/study-session/ui/StudySession";
 import type { StudyMode } from "@/shared/types/study";
 
-export default function SessionPage({
+export default async function SessionPage({
   searchParams
 }: {
-  searchParams: { mode?: string };
+  searchParams: Promise<{ mode?: string | string[] }>;
 }) {
-  const mode: StudyMode = searchParams.mode === "review" ? "review" : "learn";
+  const { mode: requestedMode } = await searchParams;
+  const mode: StudyMode = requestedMode === "review" ? "review" : "learn";
 
-  return <StudySession mode={mode} />;
+  // モード切り替え時は入力や計測を含むセッション全体を初期化する。
+  return <StudySession key={mode} mode={mode} />;
 }

@@ -77,18 +77,6 @@ export function useStudySession(mode: StudyMode): UseStudySessionResult {
   useEffect(() => {
     const abortController = new AbortController();
 
-    setIsReady(false);
-    setLoadError(false);
-    setCurrentIndex(0);
-    setInputValue("");
-    setElapsedMs(0);
-    setQuizElapsedMs(0);
-    setProgressList([]);
-    setQuizStartedAt(null);
-    setWasMistaken(false);
-    setMistakeCount(0);
-    setIsSavingResult(false);
-
     const loadQuizSet = async () => {
       try {
         const settings = getSettings();
@@ -108,6 +96,7 @@ export function useStudySession(mode: StudyMode): UseStudySessionResult {
         });
 
         setQuizSet(session.quizSet);
+        setQuizStartedAt(session.quizSet.length > 0 ? Date.now() : null);
         setIsEmptyQuizSet(session.isEmptyQuizSet);
         setIsReady(true);
       } catch (error) {
@@ -130,14 +119,6 @@ export function useStudySession(mode: StudyMode): UseStudySessionResult {
   }, [mode]);
 
   const currentQuiz = quizSet[currentIndex] ?? null;
-
-  useEffect(() => {
-    if (!currentQuiz || quizStartedAt !== null) {
-      return;
-    }
-
-    setQuizStartedAt(Date.now()); // クイズ開始時刻を保持して所要時間を計測する
-  }, [currentQuiz, quizStartedAt]);
 
   useEffect(() => {
     if (!currentQuiz) {
@@ -203,7 +184,7 @@ export function useStudySession(mode: StudyMode): UseStudySessionResult {
 
     setCurrentIndex((value) => value + 1);
     setInputValue("");
-    setQuizStartedAt(null);
+    setQuizStartedAt(Date.now());
     setQuizElapsedMs(0);
     setWasMistaken(false);
     setMistakeCount(0);
